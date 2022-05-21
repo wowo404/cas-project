@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Union Authentication Platform</title>
+</head>
+<body>
+<div th:if="${error}">
+    Invalid username and password.
+</div>
+<div th:if="${logout}">
+    You have been logged out.
+</div>
+<form th:action="@{/cas/login}" method="post">
+    <div><label> User Name : <input type="text" name="username"/> </label></div>
+    <div><label> Password: <input type="password" name="password"/> </label></div>
+    <div><input type="hidden" name="service" id="service" th:value="${service}"><input type="submit" value="Sign In"/></div>
+</form>
+</body>
+<script src="https://lib.sinaapp.com/js/jquery/3.1.0/jquery-3.1.0.min.js"></script>
+<script type="text/javascript">
+    function getUrlParam(name) {
+        let reg = new RegExp("(^|&)" + name + "=([^&]*)(&|$)"); //构造一个含有目标参数的正则表达式对象
+        let r = window.location.search.substr(1).match(reg); //匹配目标参数
+        if (r != null) return unescape(r[2]); return null; //返回参数值
+    }
+    $(document).ready(function () {
+        let service = getUrlParam('service')
+        if(service){
+            $('#service').val(service)
+        }
+    })
+</script>
+</html>
